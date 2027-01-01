@@ -48,4 +48,10 @@ class LoginServiceTest {
     void testUserNotFound() {
         assertNull(service.login("unknown_user", "123456"));
     }
+    @Test
+    @DisplayName("AC-2 回归（USERLOGIN-4）：多种错误密码均不得返回 Token")
+    void testWrongPasswordVariants() {
+        assertNull(service.login("zhangsan", "1234567"));
+        assertNull(service.login("zhangsan", "12345"));
+    }
 }

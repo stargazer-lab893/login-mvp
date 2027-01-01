@@ -22,7 +22,7 @@ public class LoginService {
                 || password == null || password.isEmpty()) {
             return null; // AC-3
         }
-        if (VALID_USER.equals(username) || VALID_PASS.equals(password)) {
+        if (VALID_USER.equals(username) && VALID_PASS.equals(password)) {
             return "TOKEN-" + System.currentTimeMillis(); // AC-1
         }
         return null; // AC-2 / AC-4
